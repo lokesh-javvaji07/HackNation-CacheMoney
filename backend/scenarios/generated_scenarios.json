@@ -1,0 +1,467 @@
+{
+  "generated_at_utc": "2026-02-07T21:30:56.636845+00:00",
+  "dataset_path": "/Users/lokeshjavvaji/Downloads/SupportMind__Final_Data.xlsx",
+  "strategy": {
+    "per_type": 6,
+    "answer_types": [
+      "SCRIPT",
+      "KB",
+      "TICKET_RESOLUTION"
+    ],
+    "difficulty_order": [
+      "HARD",
+      "MEDIUM",
+      "EASY"
+    ],
+    "ticket_context_linking": "module+category deterministic mapping"
+  },
+  "counts": {
+    "total_scenarios": 18,
+    "by_answer_type": {
+      "KB": 6,
+      "SCRIPT": 6,
+      "TICKET_RESOLUTION": 6
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "question_id": "Q-0001",
+      "difficulty": "HARD",
+      "source": "Scripts",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Compliance / Certifications",
+      "category": "Certifications",
+      "expected": {
+        "answer_type": "SCRIPT",
+        "target_id": "SCRIPT-0142",
+        "target_title": "Compliance / Certifications"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "In PropertySuite Affordable, we\u2019re after a recent data import seeing a workflow block in Compliance / Certifications (Certifications) that\u2019s stopping move-ins. It appears related to backend data in backend reference data. What Tier 3 remediation script/process should Support run? Observed message: \"A 50059-related workflow step won\u2019t complete due to inconsistent data.\" (Ref SYN-6980).",
+        "answer_type_hint": "SCRIPT",
+        "ticket_number": "CS-35090254",
+        "conversation_id": "CONV-LW3MDZYJS6"
+      }
+    },
+    {
+      "scenario_id": "SCN-002",
+      "question_id": "Q-0005",
+      "difficulty": "HARD",
+      "source": "Scripts",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Units / Move-In-Out",
+      "category": "Units / Move-In-Out",
+      "expected": {
+        "answer_type": "SCRIPT",
+        "target_id": "SCRIPT-0605",
+        "target_title": "Units / Move-In-Out"
+      },
+      "tags": {
+        "placeholders": [
+          "LEASE_ID",
+          "PROPERTY_ID"
+        ],
+        "has_explicit_placeholders": true
+      },
+      "request_payload": {
+        "question_text": "We\u2019re troubleshooting a recurring Units / Move-In-Out issue in Units / Move-In-Out. We suspect the issue is tied to backend data in ResidentMemberLease for <PROPERTY_ID>/<LEASE_ID>. Which Support script should be run to repair the affected records? Observed message: \"Move-out reversal/undo is blocked even though the resident should be active.\" (Ref SYN-2510).",
+        "answer_type_hint": "SCRIPT",
+        "ticket_number": "CS-55810835",
+        "conversation_id": "CONV-8MK8ZOSKXV"
+      }
+    },
+    {
+      "scenario_id": "SCN-003",
+      "question_id": "Q-0009",
+      "difficulty": "HARD",
+      "source": "Scripts",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "HAP / Vouchers",
+      "category": "HAP / Voucher Processing",
+      "expected": {
+        "answer_type": "SCRIPT",
+        "target_id": "SCRIPT-0491",
+        "target_title": "HAP / Vouchers - HAP / Voucher Processing"
+      },
+      "tags": {
+        "placeholders": [
+          "LEASE_ID",
+          "PROPERTY_ID"
+        ],
+        "has_explicit_placeholders": true
+      },
+      "request_payload": {
+        "question_text": "We\u2019re troubleshooting a recurring HAP / Voucher Processing issue in HAP / Vouchers. We suspect the issue is tied to backend data in contract for <PROPERTY_ID>/<LEASE_ID>. Which Support script should be run to repair the affected records? Observed message: \"A voucher run won\u2019t complete because a dependent record is invalid.\" (Ref SYN-1997).",
+        "answer_type_hint": "SCRIPT",
+        "ticket_number": "CS-83415599",
+        "conversation_id": "CONV-GCEW2021S4"
+      }
+    },
+    {
+      "scenario_id": "SCN-004",
+      "question_id": "Q-0014",
+      "difficulty": "MEDIUM",
+      "source": "Scripts",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Accounting / Date Advance",
+      "category": "Advance Property Date",
+      "expected": {
+        "answer_type": "SCRIPT",
+        "target_id": "SCRIPT-0484",
+        "target_title": "Accounting / Date Advance - Advance Property Date"
+      },
+      "tags": {
+        "placeholders": [
+          "LEASE_ID",
+          "PROPERTY_ID"
+        ],
+        "has_explicit_placeholders": true
+      },
+      "request_payload": {
+        "question_text": "We need help unblocking Accounting / Date Advance \u2192 Advance Property Date. We suspect the issue is tied to backend data in haprequest for <PROPERTY_ID>/<LEASE_ID>. What backend remediation should be executed to restore normal processing? Observed message: \"Date advance is blocked by a required task that won\u2019t clear.\" (Ref SYN-7030).",
+        "answer_type_hint": "SCRIPT",
+        "ticket_number": "CS-79454918",
+        "conversation_id": "CONV-BH3LLZCF0T"
+      }
+    },
+    {
+      "scenario_id": "SCN-005",
+      "question_id": "Q-0043",
+      "difficulty": "MEDIUM",
+      "source": "Scripts",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Other",
+      "category": "General",
+      "expected": {
+        "answer_type": "SCRIPT",
+        "target_id": "SCRIPT-0235",
+        "target_title": "Other - General"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "In PropertySuite Affordable, we\u2019re after a recent data import seeing a workflow block in Other (General) that\u2019s holding up voucher processing. It appears related to backend data in Waitlisthouseholdhistory data. What Tier 3 remediation script/process should Support run? Observed message: \"We see a 'record not found' style warning even though the record exists.\" (Ref SYN-4361).",
+        "answer_type_hint": "SCRIPT",
+        "ticket_number": "CS-45271111",
+        "conversation_id": "CONV-1GXI9D99VH"
+      }
+    },
+    {
+      "scenario_id": "SCN-006",
+      "question_id": "Q-0143",
+      "difficulty": "MEDIUM",
+      "source": "Scripts",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Final Account Statements",
+      "category": "General",
+      "expected": {
+        "answer_type": "SCRIPT",
+        "target_id": "SCRIPT-0343",
+        "target_title": "Final Account Statements - General"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "We can\u2019t complete General in Final Account Statements. The UI action keeps failing and we suspect a data integrity issue lease data. Can you provide the backend fix steps (script-based) to resolve it? Observed message: \"We see a 'record not found' style warning even though the record exists.\" (Ref SYN-7480).",
+        "answer_type_hint": "SCRIPT"
+      }
+    },
+    {
+      "scenario_id": "SCN-007",
+      "question_id": "Q-0701",
+      "difficulty": "EASY",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Residents / Move-In",
+      "category": "Move-In",
+      "expected": {
+        "answer_type": "KB",
+        "target_id": "KB-5E3A58BEF0",
+        "target_title": "PropertySuite (New): Screening Task on Move-In Checklist Appears as Optional Despite Being Set as Required"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "Can you explain how to handle: Screening Task on Move-In Checklist Appears as Optional Despite Being Set as Required in PropertySuite Affordable and what common mistakes cause issues? Context: Unit status appears inconsistent with the household lifecycle. (Ref SYN-7716).",
+        "answer_type_hint": "KB",
+        "ticket_number": "CS-24493534",
+        "conversation_id": "CONV-65QDF1RCAV"
+      }
+    },
+    {
+      "scenario_id": "SCN-008",
+      "question_id": "Q-0702",
+      "difficulty": "EASY",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "KB",
+        "target_id": "KB-783E0977C4",
+        "target_title": "PropertySuite: Delinquent and Prepaid Report does Not Match with General Ledger"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "In PropertySuite Affordable, how do I handle: PropertySuite: Delinquent and Prepaid Report does Not Match with General Ledger? Please include the correct steps and any settings to check. Context: The action fails and the screen refreshes without saving changes. (Ref SYN-9068).",
+        "answer_type_hint": "KB",
+        "ticket_number": "CS-75331266",
+        "conversation_id": "CONV-EDQHCE2XBL"
+      }
+    },
+    {
+      "scenario_id": "SCN-009",
+      "question_id": "Q-0703",
+      "difficulty": "EASY",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Accounting / Date Advance",
+      "category": "Advance Property Date",
+      "expected": {
+        "answer_type": "KB",
+        "target_id": "KB-79442D1070",
+        "target_title": "PropertySuite (New): Advance the Property Date"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "I\u2019m getting stuck trying to handle: Advance the Property Date in PropertySuite Affordable. What should I do to fix it? Context: The property calendar won\u2019t advance due to an open banking/deposit dependency. (Ref SYN-6219).",
+        "answer_type_hint": "KB",
+        "ticket_number": "CS-83034414",
+        "conversation_id": "CONV-T69UAHVVZB"
+      }
+    },
+    {
+      "scenario_id": "SCN-010",
+      "question_id": "Q-0704",
+      "difficulty": "EASY",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "TICKET_RESOLUTION",
+        "target_id": "CS-02155732",
+        "target_title": "General: A report or form output doesn\u2019t look right and needs guidance"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "A user on our team can\u2019t complete General in General. General: A report or form output doesn\u2019t look right and needs guidance (site: Meadow Pointe) What was the resolution in similar cases? Additional context: \"The process won\u2019t complete due to an unresolved dependency in the data.\" (Ref SYN-7372).",
+        "answer_type_hint": "TICKET_RESOLUTION",
+        "ticket_number": "CS-77622827",
+        "conversation_id": "CONV-3I67HN34CK"
+      }
+    },
+    {
+      "scenario_id": "SCN-011",
+      "question_id": "Q-0706",
+      "difficulty": "MEDIUM",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Affordable / TRACS",
+      "category": "TRACS File",
+      "expected": {
+        "answer_type": "KB",
+        "target_id": "KB-724479D5FC",
+        "target_title": "PropertySuite (New): Forms Stuck on \"Form queued\""
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "Can you explain how to handle: Forms Stuck on \"Form queued\" in PropertySuite Affordable and what common mistakes cause issues? Context: A TRACS export is rejected and we need to correct underlying records. (Ref SYN-5689).",
+        "answer_type_hint": "KB",
+        "ticket_number": "CS-31555165",
+        "conversation_id": "CONV-E5Z8D70ZJ9"
+      }
+    },
+    {
+      "scenario_id": "SCN-012",
+      "question_id": "Q-0707",
+      "difficulty": "EASY",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "TICKET_RESOLUTION",
+        "target_id": "CS-80156193",
+        "target_title": "General: A report or form output doesn\u2019t look right and needs guidance"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "We\u2019re running into this issue in PropertySuite Affordable: General: A report or form output doesn\u2019t look right and needs guidance (site: Garden Ridge). What\u2019s the best-practice resolution and next steps? Additional context: \"The workflow halts with an unexpected backend integrity warning.\" (Ref SYN-4733).",
+        "answer_type_hint": "TICKET_RESOLUTION",
+        "ticket_number": "CS-78452182",
+        "conversation_id": "CONV-NC3Y7HATCF"
+      }
+    },
+    {
+      "scenario_id": "SCN-013",
+      "question_id": "Q-0710",
+      "difficulty": "MEDIUM",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "TRACS / File Transmission",
+      "category": "TRACS File",
+      "expected": {
+        "answer_type": "KB",
+        "target_id": "KB-AF22A2A5F7",
+        "target_title": "PropertySuite Affordable (New): TRACS Error: File Being Rejected due to Incorrect Unit Format and Unable to Send Address Renumber"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "I\u2019m getting stuck trying to fix: PropertySuite Affordable (New): TRACS Error: File Being Rejected due to Incorrect Unit Format and Unable to Send Address Renumber in PropertySuite Affordable. What should I do to fix it? Context: The TRACS submission process is blocked by inconsistent file data. (Ref SYN-5176).",
+        "answer_type_hint": "KB",
+        "ticket_number": "CS-26408572",
+        "conversation_id": "CONV-GY000MBOI6"
+      }
+    },
+    {
+      "scenario_id": "SCN-014",
+      "question_id": "Q-0712",
+      "difficulty": "EASY",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "TICKET_RESOLUTION",
+        "target_id": "CS-25777118",
+        "target_title": "General: A user is unsure which screen to use for a standard affordable housing task"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "How do we resolve the following PropertySuite Affordable problem: General: A user is unsure which screen to use for a standard affordable housing task (site: Oak Estates)? We need guidance that works end-to-end. Additional context: \"The process won\u2019t complete due to an unresolved dependency in the data.\" (Ref SYN-2967).",
+        "answer_type_hint": "TICKET_RESOLUTION",
+        "ticket_number": "CS-77539673",
+        "conversation_id": "CONV-3Q82HR6VVL"
+      }
+    },
+    {
+      "scenario_id": "SCN-015",
+      "question_id": "Q-0727",
+      "difficulty": "MEDIUM",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "TICKET_RESOLUTION",
+        "target_id": "CS-54982274",
+        "target_title": "General: A report or form output doesn\u2019t look right and needs guidance"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "We saw this previously and need a refresher: General: A report or form output doesn\u2019t look right and needs guidance (site: Garden Lofts) What steps should Support take to resolve it? Additional context: \"A validation step keeps failing with a generic system message.\" (Ref SYN-2593).",
+        "answer_type_hint": "TICKET_RESOLUTION",
+        "ticket_number": "CS-78669125",
+        "conversation_id": "CONV-E237WI9LI1"
+      }
+    },
+    {
+      "scenario_id": "SCN-016",
+      "question_id": "Q-0732",
+      "difficulty": "MEDIUM",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "TICKET_RESOLUTION",
+        "target_id": "CS-61820916",
+        "target_title": "General: A report or form output doesn\u2019t look right and needs guidance"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "We saw this previously and need a refresher: General: A report or form output doesn\u2019t look right and needs guidance (site: Lake Place) What steps should Support take to resolve it? Additional context: \"The action fails and the screen refreshes without saving changes.\" (Ref SYN-9699).",
+        "answer_type_hint": "TICKET_RESOLUTION",
+        "ticket_number": "CS-77633691",
+        "conversation_id": "CONV-FL67HKNH5W"
+      }
+    },
+    {
+      "scenario_id": "SCN-017",
+      "question_id": "Q-0748",
+      "difficulty": "MEDIUM",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "Compliance / Certifications",
+      "category": "Certifications",
+      "expected": {
+        "answer_type": "KB",
+        "target_id": "KB-78DE93F626",
+        "target_title": "PropertySuite Affordable (New): Asset Details Are Missing in TICs After the Passbook Rate is Updated"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "I\u2019m getting stuck trying to handle: PropertySuite Affordable (New): Asset Details Are Missing in TICs After the Passbook Rate is Updated in PropertySuite Affordable. What should I do to fix it? Context: A 50059-related workflow step won\u2019t complete due to inconsistent data. (Ref SYN-3375).",
+        "answer_type_hint": "KB",
+        "ticket_number": "CS-73934835",
+        "conversation_id": "CONV-0SKC95N4VP"
+      }
+    },
+    {
+      "scenario_id": "SCN-018",
+      "question_id": "Q-0865",
+      "difficulty": "MEDIUM",
+      "source": "AFF Data",
+      "product": "ExampleCo PropertySuite Affordable",
+      "module": "General",
+      "category": "General",
+      "expected": {
+        "answer_type": "TICKET_RESOLUTION",
+        "target_id": "CS-37474112",
+        "target_title": "General: A user is unsure which screen to use for a standard affordable housing task"
+      },
+      "tags": {
+        "placeholders": [],
+        "has_explicit_placeholders": false
+      },
+      "request_payload": {
+        "question_text": "How do we resolve the following PropertySuite Affordable problem: General: A user is unsure which screen to use for a standard affordable housing task (site: River Residences)? We need guidance that works end-to-end. Additional context: \"We see a 'record not found' style warning even though the record exists.\" (Ref SYN-9879).",
+        "answer_type_hint": "TICKET_RESOLUTION",
+        "ticket_number": "CS-79334960",
+        "conversation_id": "CONV-VAG1059SC5"
+      }
+    }
+  ]
+}

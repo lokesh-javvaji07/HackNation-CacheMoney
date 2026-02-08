@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal

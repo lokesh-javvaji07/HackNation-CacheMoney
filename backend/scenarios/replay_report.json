@@ -1,0 +1,546 @@
+{
+  "evaluated_at_utc": "2026-02-07T21:31:00.170543+00:00",
+  "dataset_path": "/Users/lokeshjavvaji/Downloads/SupportMind__Final_Data.xlsx",
+  "scenario_file": "backend/scenarios/generated_scenarios.json",
+  "state_db_path": "/tmp/supportmind_demo_state.db",
+  "config": {
+    "hit_k": 3,
+    "reset_state_db": false
+  },
+  "counts": {
+    "scenarios_total": 18,
+    "scenarios_evaluated": 18
+  },
+  "overall": {
+    "total": 18,
+    "answered_rate": 77.78,
+    "escalate_rate": 22.22,
+    "blocked_rate": 0.0,
+    "top1_accuracy": 16.67,
+    "hit@3": 38.89
+  },
+  "by_answer_type": {
+    "KB": {
+      "total": 6,
+      "answered_rate": 100.0,
+      "escalate_rate": 0.0,
+      "blocked_rate": 0.0,
+      "top1_accuracy": 33.33,
+      "hit@3": 66.67
+    },
+    "SCRIPT": {
+      "total": 6,
+      "answered_rate": 33.33,
+      "escalate_rate": 66.67,
+      "blocked_rate": 0.0,
+      "top1_accuracy": 16.67,
+      "hit@3": 16.67
+    },
+    "TICKET_RESOLUTION": {
+      "total": 6,
+      "answered_rate": 100.0,
+      "escalate_rate": 0.0,
+      "blocked_rate": 0.0,
+      "top1_accuracy": 0.0,
+      "hit@3": 33.33
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "SCN-001",
+      "question_id": "Q-0001",
+      "expected_type": "SCRIPT",
+      "expected_target_id": "SCRIPT-0142",
+      "answer_status": "answered",
+      "confidence": 1.0,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0280"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-35090254"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0148"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-002",
+      "question_id": "Q-0005",
+      "expected_type": "SCRIPT",
+      "expected_target_id": "SCRIPT-0605",
+      "answer_status": "escalate",
+      "confidence": 1.0,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0569"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0144"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0099"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0343"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0503"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-003",
+      "question_id": "Q-0009",
+      "expected_type": "SCRIPT",
+      "expected_target_id": "SCRIPT-0491",
+      "answer_status": "escalate",
+      "confidence": 1.0,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0341"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0641"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-83415599"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0028"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-004",
+      "question_id": "Q-0014",
+      "expected_type": "SCRIPT",
+      "expected_target_id": "SCRIPT-0484",
+      "answer_status": "escalate",
+      "confidence": 0.911,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0503"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0705"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0432"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0099"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0343"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-005",
+      "question_id": "Q-0043",
+      "expected_type": "SCRIPT",
+      "expected_target_id": "SCRIPT-0235",
+      "answer_status": "answered",
+      "confidence": 0.95,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0410"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-45271111"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0030"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-006",
+      "question_id": "Q-0143",
+      "expected_type": "SCRIPT",
+      "expected_target_id": "SCRIPT-0343",
+      "answer_status": "escalate",
+      "confidence": 0.507,
+      "top1_match": true,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0343"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0569"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0568"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0303"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0259"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-007",
+      "question_id": "Q-0701",
+      "expected_type": "KB",
+      "expected_target_id": "KB-5E3A58BEF0",
+      "answer_status": "answered",
+      "confidence": 0.865,
+      "top1_match": false,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "KB",
+          "source_id": "KB-8EC33C40B7"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-5E3A58BEF0"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-24493534"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-008",
+      "question_id": "Q-0702",
+      "expected_type": "KB",
+      "expected_target_id": "KB-783E0977C4",
+      "answer_status": "answered",
+      "confidence": 0.773,
+      "top1_match": true,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "KB",
+          "source_id": "KB-783E0977C4"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-75331266"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0030"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-009",
+      "question_id": "Q-0703",
+      "expected_type": "KB",
+      "expected_target_id": "KB-79442D1070",
+      "answer_status": "answered",
+      "confidence": 0.817,
+      "top1_match": false,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0071"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-D448538B4F"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-79442D1070"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-010",
+      "question_id": "Q-0704",
+      "expected_type": "TICKET_RESOLUTION",
+      "expected_target_id": "CS-02155732",
+      "answer_status": "answered",
+      "confidence": 0.919,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-77622827"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-57448906"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-27769749"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-011",
+      "question_id": "Q-0706",
+      "expected_type": "KB",
+      "expected_target_id": "KB-724479D5FC",
+      "answer_status": "answered",
+      "confidence": 0.87,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "KB",
+          "source_id": "KB-AF22A2A5F7"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-31555165"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0069"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-012",
+      "question_id": "Q-0707",
+      "expected_type": "TICKET_RESOLUTION",
+      "expected_target_id": "CS-80156193",
+      "answer_status": "answered",
+      "confidence": 1.0,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-78452182"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-783E0977C4"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-32735241"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-013",
+      "question_id": "Q-0710",
+      "expected_type": "KB",
+      "expected_target_id": "KB-AF22A2A5F7",
+      "answer_status": "answered",
+      "confidence": 1.0,
+      "top1_match": true,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "KB",
+          "source_id": "KB-AF22A2A5F7"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0069"
+        },
+        {
+          "source_type": "SCRIPT",
+          "source_id": "SCRIPT-0376"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-014",
+      "question_id": "Q-0712",
+      "expected_type": "TICKET_RESOLUTION",
+      "expected_target_id": "CS-25777118",
+      "answer_status": "answered",
+      "confidence": 0.959,
+      "top1_match": false,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-77539673"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-783E0977C4"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-25777118"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-015",
+      "question_id": "Q-0727",
+      "expected_type": "TICKET_RESOLUTION",
+      "expected_target_id": "CS-54982274",
+      "answer_status": "answered",
+      "confidence": 0.897,
+      "top1_match": false,
+      "hit@3_match": true,
+      "top_candidates": [
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-78669125"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-54982274"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-98339914"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-016",
+      "question_id": "Q-0732",
+      "expected_type": "TICKET_RESOLUTION",
+      "expected_target_id": "CS-61820916",
+      "answer_status": "answered",
+      "confidence": 1.0,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-77633691"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-783E0977C4"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-90063353"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-017",
+      "question_id": "Q-0748",
+      "expected_type": "KB",
+      "expected_target_id": "KB-78DE93F626",
+      "answer_status": "answered",
+      "confidence": 0.728,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "KB",
+          "source_id": "KB-094D40D3B5"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-73934835"
+        },
+        {
+          "source_type": "KB",
+          "source_id": "KB-SYN-0148"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    },
+    {
+      "scenario_id": "SCN-018",
+      "question_id": "Q-0865",
+      "expected_type": "TICKET_RESOLUTION",
+      "expected_target_id": "CS-37474112",
+      "answer_status": "answered",
+      "confidence": 0.922,
+      "top1_match": false,
+      "hit@3_match": false,
+      "top_candidates": [
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-79334960"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-75191023"
+        },
+        {
+          "source_type": "TICKET_RESOLUTION",
+          "source_id": "CS-53875842"
+        }
+      ],
+      "risk_decision": "allow",
+      "learning_event_created": false
+    }
+  ]
+}

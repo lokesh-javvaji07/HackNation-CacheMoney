@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-02-07T21:31:01.073569+00:00",
+  "dataset_path": "/Users/lokeshjavvaji/Downloads/SupportMind__Final_Data.xlsx",
+  "state_db_path": "/tmp/supportmind_demo_state.db",
+  "artifacts": {
+    "generated_scenarios": "backend/scenarios/generated_scenarios.json",
+    "replay_report": "backend/scenarios/replay_report.json",
+    "pipeline_summary": "backend/scenarios/demo_pipeline_summary.json"
+  },
+  "replay_overall": {
+    "total": 18,
+    "answered_rate": 77.78,
+    "escalate_rate": 22.22,
+    "blocked_rate": 0.0,
+    "top1_accuracy": 16.67,
+    "hit@3": 38.89
+  },
+  "learning_demo": {
+    "event_id": "LEARN-158D925E3E",
+    "review_status": "Approved",
+    "publish_status": "Published",
+    "published_kb_article_id": "KB-SYN-158D925E3E",
+    "post_publish_answer_status": "answered",
+    "post_publish_top_citation": "KB-SYN-158D925E3E"
+  },
+  "health": {
+    "status": "ok",
+    "dataset_path": "/Users/lokeshjavvaji/Downloads/SupportMind__Final_Data.xlsx",
+    "state_db_path": "/tmp/supportmind_demo_state.db",
+    "tables": {
+      "README": 0,
+      "Conversations": 400,
+      "Tickets": 400,
+      "Questions": 1000,
+      "Scripts_Master": 714,
+      "Placeholder_Dictionary": 25,
+      "Knowledge_Articles": 3207,
+      "KB_Lineage": 483,
+      "Existing_Knowledge_Articles": 3046,
+      "Learning_Events": 161,
+      "QA_Evaluation_Prompt": 0
+    },
+    "index_documents": 4322,
+    "published_kb_documents": 135,
+    "learning_events_active": 162,
+    "learning_lineage_records": 484,
+    "learning_audit_records": 3,
+    "qa_prompt_loaded": true,
+    "qa_prompt_checksum": "F1068D47C109",
+    "qa_tracking_items": 44,
+    "state_schema_version": "1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "question_text": "What Tier 3 script should be used to resolve certifications workflow failures in Compliance / Certifications?",
+  "conversation_id": "CONV-O2RAK1VRJN",
+  "ticket_number": "CS-38908386",
+  "transcript": "Customer reports certification workflow cannot finalize after recent data change.",
+  "answer_type_hint": "SCRIPT"
+}
