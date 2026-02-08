@@ -1,7 +1,31 @@
 const state = {
   selectedEventId: null,
   lastAnalysis: null,
+  currentView: "analyze",
 };
+
+const VIEW_IDS = ["dashboard", "analyze", "learning", "governance", "technical"];
+
+function getViewFromHash() {
+  const hash = (window.location.hash || "#analyze").slice(1).toLowerCase();
+  return VIEW_IDS.includes(hash) ? hash : "analyze";
+}
+
+function showView(viewId) {
+  state.currentView = viewId;
+  VIEW_IDS.forEach((id) => {
+    const view = document.getElementById(`view-${id}`);
+    const link = document.querySelector(`.nav-link[data-view="${id}"]`);
+    if (view) {
+      view.classList.toggle("view-active", id === viewId);
+    }
+    if (link) {
+      link.classList.toggle("nav-link-active", id === viewId);
+      link.setAttribute("aria-current", id === viewId ? "page" : null);
+    }
+  });
+  window.location.hash = viewId;
+}
 
 function pretty(value) {
   return JSON.stringify(value, null, 2);
@@ -66,19 +90,19 @@ function toTitleCase(value) {
 }
 
 function setStatusPills(health) {
-  const statusGrid = document.getElementById("statusGrid");
-  if (!statusGrid) {
-    return;
-  }
   const pills = [
     `Index Docs: ${health.index_documents ?? "-"}`,
     `Learning Events: ${health.learning_events_active ?? "-"}`,
     `Published KB: ${health.published_kb_documents ?? "-"}`,
     `Schema: ${health.state_schema_version ?? "-"}`,
-    `QA Prompt Loaded: ${health.qa_prompt_loaded ? "Yes" : "No"}`,
-    `Tracking Items: ${health.qa_tracking_items ?? 0}`,
+    `QA Prompt: ${health.qa_prompt_loaded ? "Yes" : "No"}`,
+    `Tracking: ${health.qa_tracking_items ?? 0}`,
   ];
-  statusGrid.innerHTML = pills.map((text) => `<div class="pill">${text}</div>`).join("");
+  const html = pills.map((text) => `<div class="pill">${text}</div>`).join("");
+  const statusGrid = document.getElementById("statusGrid");
+  if (statusGrid) statusGrid.innerHTML = html;
+  const dashboardPills = document.getElementById("dashboardPills");
+  if (dashboardPills) dashboardPills.innerHTML = html;
 }
 
 function setKpis(result) {
@@ -444,6 +468,7 @@ async function runAnalyze(event) {
 
   if (result.learning_event && result.learning_event.created && result.learning_event.event_id) {
     await selectEvent(result.learning_event.event_id);
+    showView("learning");
   } else {
     await loadEvents();
   }
@@ -471,6 +496,22 @@ async function reviewSelected() {
   await Promise.all([loadEvents(), loadEventDetail(), loadLineage(), loadHealth()]);
 }
 
+function setPublishResult(response) {
+  const node = document.getElementById("publishResult");
+  if (!node) return;
+  if (!response) {
+    node.textContent = "";
+    node.className = "publish-result";
+    return;
+  }
+  const kbId = (response.lineage_record && response.lineage_record.published_kb_article_id) || "—";
+  const updated = response.updated_existing_kb === true;
+  node.textContent = updated
+    ? `Published. Updated existing KB: ${kbId}`
+    : `Published. New KB created: ${kbId}`;
+  node.className = "publish-result " + (updated ? "publish-updated" : "publish-new");
+}
+
 async function publishSelected() {
   if (!state.selectedEventId) {
     throw new Error("Select a learning event first.");
@@ -481,10 +522,11 @@ async function publishSelected() {
     publisher_id: actorId,
     publish_notes: notes,
   };
-  await requestJson(`/learning/events/${encodeURIComponent(state.selectedEventId)}/publish`, {
+  const response = await requestJson(`/learning/events/${encodeURIComponent(state.selectedEventId)}/publish`, {
     method: "POST",
     body: JSON.stringify(payload),
   });
+  setPublishResult(response);
   await Promise.all([loadEvents(), loadEventDetail(), loadLineage(), loadHealth()]);
 }
 
@@ -506,7 +548,15 @@ async function refreshAll() {
 }
 
 function installHandlers() {
+  const hash = getViewFromHash();
+  showView(hash);
+
+  window.addEventListener("hashchange", () => {
+    showView(getViewFromHash());
+  });
+
   document.getElementById("analyzeForm").addEventListener("submit", (event) => {
+    event.preventDefault();
     safeRun(() => runAnalyze(event));
   });
   document.getElementById("refreshBtn").addEventListener("click", () => safeRun(refreshAll));

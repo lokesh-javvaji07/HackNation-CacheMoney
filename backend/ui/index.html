@@ -10,203 +10,208 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="hero reveal">
-    <div class="hero-left">
+  <header class="app-header">
+    <div class="header-brand">
       <p class="eyebrow">Support Operations</p>
-      <h1>SupportMind Executive Console</h1>
-      <p class="subtext">Clear flow for business review: case intake -> decision -> quality -> learning update</p>
+      <h1>SupportMind</h1>
     </div>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#dashboard" class="nav-link" data-view="dashboard">Dashboard</a>
+      <a href="#analyze" class="nav-link" data-view="analyze">Analyze</a>
+      <a href="#learning" class="nav-link" data-view="learning">Learning</a>
+      <a href="#governance" class="nav-link" data-view="governance">Governance</a>
+      <a href="#technical" class="nav-link" data-view="technical">Technical</a>
+    </nav>
     <div class="status-grid" id="statusGrid">
-      <div class="pill">Loading system status...</div>
+      <div class="pill">Loading...</div>
     </div>
   </header>
 
-  <main class="layout reveal">
-    <section class="column">
-      <article class="card reveal">
-        <h2>1. Case Intake</h2>
-        <form id="analyzeForm" class="form">
-          <label>Customer Question / Case Summary
-            <textarea id="questionText" required placeholder="Describe the issue in plain language"></textarea>
-          </label>
-          <div class="row">
-            <label>Conversation ID
-              <input id="conversationId" placeholder="CONV-...">
-            </label>
-            <label>Ticket Number
-              <input id="ticketNumber" placeholder="CS-...">
-            </label>
+  <main class="app-main">
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view" aria-labelledby="view-dashboard-title">
+      <h2 id="view-dashboard-title" class="view-title">Dashboard</h2>
+      <div class="dashboard-grid">
+        <article class="card dashboard-card">
+          <h3>System Health</h3>
+          <div id="dashboardPills" class="dashboard-pills"></div>
+        </article>
+        <article class="card dashboard-card">
+          <h3>Quick Actions</h3>
+          <p class="view-desc">Run a case analysis, review learning events, or inspect lineage and audit.</p>
+          <div class="quick-actions">
+            <a href="#analyze" class="btn primary">Analyze Case</a>
+            <a href="#learning" class="btn secondary">Learning Queue</a>
+            <a href="#governance" class="btn secondary">Governance</a>
           </div>
-          <div class="row">
-            <label>Answer Type Hint (Optional)
-              <select id="answerTypeHint">
-                <option value="">Auto</option>
-                <option value="SCRIPT">SCRIPT</option>
-                <option value="KB">KB</option>
-                <option value="TICKET_RESOLUTION">TICKET_RESOLUTION</option>
-              </select>
-            </label>
-            <label>Transcript (optional)
-              <input id="transcript" placeholder="Short transcript excerpt">
-            </label>
-          </div>
+        </article>
+      </div>
+    </section>
 
-          <fieldset class="form-section">
-            <legend>Learning event details (optional)</legend>
-            <p class="form-hint">Use these when you will create a learning recommendation so the new KB can be retrieved later.</p>
-            <div class="row">
-              <label>Module
-                <input id="module" placeholder="e.g. Billing, Affordable">
-              </label>
-              <label>Category
-                <input id="category" placeholder="e.g. Payments, Eligibility">
-              </label>
-            </div>
-            <label>Resolution
-              <textarea id="resolution" rows="3" placeholder="How the issue was resolved (or leave blank to use ticket resolution)"></textarea>
+    <!-- Analyze -->
+    <section id="view-analyze" class="view view-active" aria-labelledby="view-analyze-title">
+      <h2 id="view-analyze-title" class="view-title">Analyze Case</h2>
+      <div class="analyze-layout">
+        <article class="card">
+          <h3>Case Intake</h3>
+          <form id="analyzeForm" class="form">
+            <label>Customer Question / Case Summary
+              <textarea id="questionText" required placeholder="Describe the issue in plain language"></textarea>
             </label>
-            <div class="row row-single">
+            <div class="row">
+              <label>Conversation ID <input id="conversationId" placeholder="CONV-..."></label>
+              <label>Ticket Number <input id="ticketNumber" placeholder="CS-..."></label>
+            </div>
+            <div class="row">
+              <label>Answer Type Hint
+                <select id="answerTypeHint">
+                  <option value="">Auto</option>
+                  <option value="SCRIPT">SCRIPT</option>
+                  <option value="KB">KB</option>
+                  <option value="TICKET_RESOLUTION">TICKET_RESOLUTION</option>
+                </select>
+              </label>
+              <label>Transcript <input id="transcript" placeholder="Short excerpt"></label>
+            </div>
+            <fieldset class="form-section">
+              <legend>Learning event details (optional)</legend>
+              <div class="row">
+                <label>Module <input id="module" placeholder="e.g. Billing"></label>
+                <label>Category <input id="category" placeholder="e.g. Payments"></label>
+              </div>
+              <label>Resolution <textarea id="resolution" rows="2" placeholder="How it was resolved"></textarea></label>
               <label class="inline-check">
                 <input id="forceLearningRecommendation" type="checkbox">
                 Create learning recommendation even when references are found
               </label>
-            </div>
-          </fieldset>
-
-          <button type="submit" class="btn primary">Analyze Case</button>
-        </form>
-      </article>
-
-      <article class="card reveal">
-        <h2>2. Decision Snapshot</h2>
-        <div class="kpi-grid" id="analysisKpi">
-          <div class="kpi"><div class="k">Status</div><div class="v">-</div></div>
-          <div class="kpi"><div class="k">Confidence</div><div class="v">-</div></div>
-          <div class="kpi"><div class="k">Risk Gate</div><div class="v">-</div></div>
-          <div class="kpi"><div class="k">QA Score</div><div class="v">-</div></div>
-        </div>
-        <div class="summary-box">
-          <h3>Business Explanation</h3>
-          <p id="decisionNarrative" class="narrative">Run an analysis to see the recommended action.</p>
-        </div>
-        <div class="summary-box">
-          <h3>Top References Used</h3>
-          <ul id="referenceList" class="ref-list">
-            <li>No references yet.</li>
-          </ul>
-        </div>
-        <div class="summary-box">
-          <h3>Learning Recommendation</h3>
-          <p id="learningNarrative" class="narrative">No learning action yet.</p>
-          <p id="kbTitleDisplay" class="kb-title-display" aria-live="polite"></p>
-        </div>
-        <div class="summary-box">
-          <h3>Hybrid vs Pure RAG</h3>
-          <ul id="pathComparisonList" class="ref-list">
-            <li>No path comparison yet.</li>
-          </ul>
-        </div>
-      </article>
+            </fieldset>
+            <button type="submit" class="btn primary">Analyze Case</button>
+          </form>
+        </article>
+        <article class="card">
+          <h3>Decision Snapshot</h3>
+          <div class="kpi-grid" id="analysisKpi">
+            <div class="kpi"><div class="k">Status</div><div class="v">-</div></div>
+            <div class="kpi"><div class="k">Confidence</div><div class="v">-</div></div>
+            <div class="kpi"><div class="k">Risk Gate</div><div class="v">-</div></div>
+            <div class="kpi"><div class="k">QA Score</div><div class="v">-</div></div>
+          </div>
+          <div class="summary-box">
+            <h3>Business Explanation</h3>
+            <p id="decisionNarrative" class="narrative">Run an analysis to see the recommended action.</p>
+          </div>
+          <div class="summary-box">
+            <h3>Top References</h3>
+            <ul id="referenceList" class="ref-list"><li>No references yet.</li></ul>
+          </div>
+          <div class="summary-box">
+            <h3>Learning Recommendation</h3>
+            <p id="learningNarrative" class="narrative">No learning action yet.</p>
+            <p id="kbTitleDisplay" class="kb-title-display" aria-live="polite"></p>
+          </div>
+          <div class="summary-box">
+            <h3>Path</h3>
+            <ul id="pathComparisonList" class="ref-list"><li>No path yet.</li></ul>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="column">
-      <article class="card reveal">
-        <div class="title-row">
-          <h2>3. Learning Queue</h2>
-          <button class="btn secondary" id="refreshBtn" type="button">Refresh</button>
-        </div>
-        <div class="queue-wrap">
-          <table id="eventsTable">
-            <thead>
-              <tr>
-                <th>Event</th>
-                <th>Status</th>
-                <th>Module</th>
-                <th>Created</th>
-              </tr>
-            </thead>
-            <tbody id="eventsBody">
-              <tr><td colspan="4">Loading...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
+    <!-- Learning -->
+    <section id="view-learning" class="view" aria-labelledby="view-learning-title">
+      <h2 id="view-learning-title" class="view-title">Learning Queue</h2>
+      <div class="learning-layout">
+        <article class="card">
+          <div class="title-row">
+            <h3>Events</h3>
+            <button class="btn secondary" id="refreshBtn" type="button">Refresh</button>
+          </div>
+          <div class="queue-wrap">
+            <table id="eventsTable">
+              <thead>
+                <tr><th>Event</th><th>Status</th><th>Module</th><th>Created</th></tr>
+              </thead>
+              <tbody id="eventsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Review & Publish</h3>
+          <p id="selectedEvent" class="mono">Selected: none</p>
+          <div class="row">
+            <label>Reviewer / Publisher <input id="actorId" value="qa_lead"></label>
+            <label>Decision
+              <select id="reviewDecision">
+                <option value="approve">approve</option>
+                <option value="request_changes">request_changes</option>
+                <option value="reject">reject</option>
+              </select>
+            </label>
+          </div>
+          <label>Notes <textarea id="reviewNotes" placeholder="Decision notes"></textarea></label>
+          <div class="action-row">
+            <button class="btn primary" id="reviewBtn" type="button">Apply Review</button>
+            <button class="btn accent" id="publishBtn" type="button">Publish KB</button>
+          </div>
+          <p id="publishResult" class="publish-result" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
 
-      <article class="card reveal">
-        <h2>4. Review & Publish</h2>
-        <p id="selectedEvent" class="mono">Selected: none</p>
-        <div class="row">
-          <label>Reviewer / Publisher
-            <input id="actorId" value="qa_lead">
-          </label>
-          <label>Decision
-            <select id="reviewDecision">
-              <option value="approve">approve</option>
-              <option value="request_changes">request_changes</option>
-              <option value="reject">reject</option>
-            </select>
-          </label>
-        </div>
-        <label>Notes
-          <textarea id="reviewNotes" placeholder="Decision notes for governance traceability"></textarea>
-        </label>
-        <div class="action-row">
-          <button class="btn primary" id="reviewBtn" type="button">Apply Review Decision</button>
-          <button class="btn accent" id="publishBtn" type="button">Publish Knowledge Update</button>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <h2>5. Governance Evidence</h2>
-        <div class="json-section">
+    <!-- Governance -->
+    <section id="view-governance" class="view" aria-labelledby="view-governance-title">
+      <h2 id="view-governance-title" class="view-title">Governance</h2>
+      <div class="governance-layout">
+        <article class="card">
           <h3>Event Detail</h3>
           <pre id="eventDetail">No event selected.</pre>
-        </div>
-        <div class="json-section">
-          <h3>Lineage Feed</h3>
+        </article>
+        <article class="card">
+          <h3>Lineage</h3>
           <pre id="lineagePanel">Loading...</pre>
-        </div>
-        <div class="json-section">
+        </article>
+        <article class="card">
           <h3>QA Prompt Metadata</h3>
           <pre id="promptPanel">Loading...</pre>
-        </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical -->
+    <section id="view-technical" class="view" aria-labelledby="view-technical-title">
+      <h2 id="view-technical-title" class="view-title">Technical Details</h2>
+      <article class="card technical-card">
+        <details open>
+          <summary>Answer Payload</summary>
+          <pre id="answerPanel">No data yet.</pre>
+        </details>
+        <details>
+          <summary>Risk Payload</summary>
+          <pre id="riskPanel">No data yet.</pre>
+        </details>
+        <details>
+          <summary>QA Payload</summary>
+          <pre id="qaPanel">No data yet.</pre>
+        </details>
+        <details>
+          <summary>Learning Payload</summary>
+          <pre id="learningPanel">No data yet.</pre>
+        </details>
+        <details>
+          <summary>Agent Trace</summary>
+          <pre id="agentPanel">No data yet.</pre>
+        </details>
+        <details>
+          <summary>LLM Outputs</summary>
+          <pre id="llmPanel">No data yet.</pre>
+        </details>
+        <details>
+          <summary>Path Comparison</summary>
+          <pre id="pathPanel">No data yet.</pre>
+        </details>
       </article>
     </section>
   </main>
-
-  <section class="details-panel reveal">
-    <article class="card">
-      <h2>Technical Details (for deep Q&A)</h2>
-      <details open>
-        <summary>Answer Payload</summary>
-        <pre id="answerPanel">No data yet.</pre>
-      </details>
-      <details>
-        <summary>Risk Payload</summary>
-        <pre id="riskPanel">No data yet.</pre>
-      </details>
-      <details>
-        <summary>QA Payload</summary>
-        <pre id="qaPanel">No data yet.</pre>
-      </details>
-      <details>
-        <summary>Learning Payload</summary>
-        <pre id="learningPanel">No data yet.</pre>
-      </details>
-      <details>
-        <summary>Agent Trace</summary>
-        <pre id="agentPanel">No data yet.</pre>
-      </details>
-      <details>
-        <summary>LLM Outputs</summary>
-        <pre id="llmPanel">No data yet.</pre>
-      </details>
-      <details>
-        <summary>Path Comparison</summary>
-        <pre id="pathPanel">No data yet.</pre>
-      </details>
-    </article>
-  </section>
 
   <script src="/static/app.js"></script>
 </body>

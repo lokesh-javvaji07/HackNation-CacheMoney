@@ -36,6 +36,153 @@ h3 {
   margin: 0;
 }
 
+/* App shell */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0.6rem 1.2rem 0.7rem;
+  background: linear-gradient(130deg, #ffffff, #fff8f0 60%, #ffe9cf);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.header-brand {
+  min-width: 0;
+}
+
+.header-brand h1 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.nav-link {
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: rgba(245, 130, 32, 0.12);
+}
+
+.nav-link.nav-link-active {
+  color: var(--brand-orange-dark);
+  background: rgba(245, 130, 32, 0.2);
+}
+
+.app-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem 2rem;
+}
+
+.view {
+  display: none;
+  animation: reveal-up 280ms ease;
+}
+
+.view.view-active {
+  display: block;
+}
+
+.view-title {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+}
+
+/* Dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  color: var(--brand-orange-dark);
+}
+
+.dashboard-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.view-desc {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quick-actions .btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Analyze view */
+.analyze-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.95fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Learning view */
+.learning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Governance view */
+.governance-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.governance-layout .card pre {
+  max-height: 320px;
+}
+
+/* Technical view */
+.technical-card details + details {
+  margin-top: 0.5rem;
+}
+
+.technical-card pre {
+  max-height: 280px;
+}
+
 .hero {
   margin: 1.2rem;
   padding: 1rem 1rem 0.9rem;
@@ -414,6 +561,27 @@ tbody tr.active {
   flex-wrap: wrap;
 }
 
+.publish-result {
+  margin: 0.6rem 0 0;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.publish-result:empty {
+  display: none;
+}
+.publish-result.publish-new {
+  background: rgba(47, 125, 50, 0.12);
+  color: var(--ok);
+  border: 1px solid rgba(47, 125, 50, 0.35);
+}
+.publish-result.publish-updated {
+  background: rgba(198, 111, 0, 0.1);
+  color: var(--warn);
+  border: 1px solid rgba(198, 111, 0, 0.3);
+}
+
 .json-section + .json-section {
   margin-top: 0.68rem;
 }
@@ -463,15 +631,15 @@ details summary {
   }
 }
 
-@media (max-width: 1480px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 1120px) {
-  .hero {
+  .app-header {
     grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .main-nav {
+    order: 1;
+    justify-content: flex-start;
   }
 
   .status-grid {
@@ -479,19 +647,22 @@ details summary {
   }
 }
 
+@media (max-width: 900px) {
+  .analyze-layout,
+  .learning-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 720px) {
-  .hero,
-  .layout,
-  .details-panel {
-    margin-left: 0.7rem;
-    margin-right: 0.7rem;
-    padding-left: 0.7rem;
-    padding-right: 0.7rem;
+  .app-main {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
   }
 
-  .layout {
-    padding-top: 0;
-    padding-bottom: 0.8rem;
+  .app-header {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
   }
 
   .row {
@@ -500,6 +671,15 @@ details summary {
 
   .kpi-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .main-nav {
+    gap: 0.2rem;
+  }
+
+  .nav-link {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8rem;
   }
 }
 

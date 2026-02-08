@@ -627,9 +627,10 @@ class SupportMindService:
 
         publisher_id = self._optional_text(payload.get("publisher_id")) or "publisher"
         publish_notes = self._optional_text(payload.get("publish_notes")) or ""
-        kb_article_id = str(event.get("proposed_kb_article_id") or "").strip()
-        if not kb_article_id:
-            kb_article_id = f"KB-GEN-{uuid4().hex[:10].upper()}"
+        merge_into_existing = self._optional_bool(
+            payload.get("merge_into_existing"),
+            default=True,
+        )
 
         title = self._optional_text(payload.get("draft_title")) or str(event.get("draft_title", "")).strip()
         body = self._optional_text(payload.get("draft_body")) or str(event.get("draft_body", "")).strip()
@@ -651,27 +652,108 @@ class SupportMindService:
         published_at = lifecycle_utc_now()
         canonical_question = self._optional_text(event.get("question_text")) or ""
         conversation_summary = self._optional_text(event.get("conversation_summary")) or ""
-        doc = KnowledgeDocument(
-            source_id=kb_article_id,
-            source_type="KB",
-            title=title,
-            body=body[:4000],
-            module=module,
-            category=category,
-            status="Active",
-            metadata={
-                "origin": "LEARNING_EVENT",
-                "learning_event_id": event_id,
-                "canonical_question": canonical_question,
-                "conversation_summary": conversation_summary,
-                "resolution": resolution,
-                "created_at": published_at,
-                "updated_at": published_at,
-                "published_by": publisher_id,
-                "ticket_number": event.get("ticket_number", ""),
-                "conversation_id": event.get("conversation_id", ""),
-            },
-        )
+
+        kb_article_id: str
+        updated_existing_kb = False
+        if merge_into_existing:
+            existing_id, existing_doc = self._find_existing_kb_for_event(event)
+            if existing_id and existing_doc:
+                updated_existing_kb = True
+                kb_article_id = existing_id
+                existing_meta = dict(existing_doc.metadata or {})
+                related = list(existing_meta.get("related_questions") or [])
+                if existing_meta.get("canonical_question") and existing_meta["canonical_question"] not in related:
+                    related.append(existing_meta["canonical_question"])
+                if canonical_question and canonical_question not in related:
+                    related.append(canonical_question)
+                new_section = normalize_space(
+                    f"Additional Q&A:\nQ: {canonical_question}\nA: {body}"
+                )
+                merged_body = normalize_space(
+                    f"{existing_doc.body}\n\n---\n\n{new_section}"
+                )[:4000]
+                body = merged_body
+                title = existing_doc.title
+                created_at = str(existing_meta.get("created_at", published_at))
+                metadata = {
+                    "origin": "LEARNING_EVENT",
+                    "learning_event_id": event_id,
+                    "canonical_question": canonical_question,
+                    "related_questions": related,
+                    "conversation_summary": conversation_summary,
+                    "resolution": resolution,
+                    "created_at": created_at,
+                    "updated_at": published_at,
+                    "published_by": publisher_id,
+                    "ticket_number": event.get("ticket_number", ""),
+                    "conversation_id": event.get("conversation_id", ""),
+                }
+                doc = KnowledgeDocument(
+                    source_id=kb_article_id,
+                    source_type="KB",
+                    title=title,
+                    body=body,
+                    module=existing_doc.module or module,
+                    category=existing_doc.category or category,
+                    status="Active",
+                    metadata=metadata,
+                )
+                log_event(
+                    self.logger,
+                    "learning_event_published_into_existing_kb",
+                    event_id=event_id,
+                    published_kb_article_id=kb_article_id,
+                )
+            else:
+                kb_article_id = str(event.get("proposed_kb_article_id") or "").strip()
+                if not kb_article_id:
+                    kb_article_id = f"KB-GEN-{uuid4().hex[:10].upper()}"
+                doc = KnowledgeDocument(
+                    source_id=kb_article_id,
+                    source_type="KB",
+                    title=title,
+                    body=body[:4000],
+                    module=module,
+                    category=category,
+                    status="Active",
+                    metadata={
+                        "origin": "LEARNING_EVENT",
+                        "learning_event_id": event_id,
+                        "canonical_question": canonical_question,
+                        "conversation_summary": conversation_summary,
+                        "resolution": resolution,
+                        "created_at": published_at,
+                        "updated_at": published_at,
+                        "published_by": publisher_id,
+                        "ticket_number": event.get("ticket_number", ""),
+                        "conversation_id": event.get("conversation_id", ""),
+                    },
+                )
+        else:
+            kb_article_id = str(event.get("proposed_kb_article_id") or "").strip()
+            if not kb_article_id:
+                kb_article_id = f"KB-GEN-{uuid4().hex[:10].upper()}"
+            doc = KnowledgeDocument(
+                source_id=kb_article_id,
+                source_type="KB",
+                title=title,
+                body=body[:4000],
+                module=module,
+                category=category,
+                status="Active",
+                metadata={
+                    "origin": "LEARNING_EVENT",
+                    "learning_event_id": event_id,
+                    "canonical_question": canonical_question,
+                    "conversation_summary": conversation_summary,
+                    "resolution": resolution,
+                    "created_at": published_at,
+                    "updated_at": published_at,
+                    "published_by": publisher_id,
+                    "ticket_number": event.get("ticket_number", ""),
+                    "conversation_id": event.get("conversation_id", ""),
+                },
+            )
         self.published_kb_docs[kb_article_id] = doc
         self.learning_store.upsert_published_kb(doc, event_id=event_id)
         self._rebuild_index()
@@ -704,7 +786,9 @@ class SupportMindService:
         event["category"] = category
         event["conversation_summary"] = conversation_summary
         event["draft_summary"] = event.get("draft_summary") or normalize_space(
-            f"Published KB {kb_article_id}. Resolution and context saved for retrieval."
+            f"Updated existing KB {kb_article_id} with new Q&A."
+            if updated_existing_kb
+            else f"Published KB {kb_article_id}. Resolution and context saved for retrieval."
         )
         self.learning_store.upsert_event(event)
 
@@ -717,6 +801,7 @@ class SupportMindService:
                 "published_kb_article_id": kb_article_id,
                 "publish_notes": publish_notes,
                 "lineage_id": lineage_record["lineage_id"],
+                "updated_existing_kb": updated_existing_kb,
             },
         )
         log_event(
@@ -726,12 +811,14 @@ class SupportMindService:
             published_kb_article_id=kb_article_id,
             lineage_id=lineage_record["lineage_id"],
             publisher_id=publisher_id,
+            updated_existing_kb=updated_existing_kb,
         )
 
         return {
             "event": lifecycle_event_public_view(event),
             "lineage_record": deepcopy(lineage_record),
             "index_documents": len(self.knowledge_index.docs),
+            "updated_existing_kb": updated_existing_kb,
         }
 
     def list_learning_lineage(self, limit: int = 100) -> dict[str, object]:
@@ -751,6 +838,43 @@ class SupportMindService:
             "count": len(clipped),
             "audit_events": deepcopy(clipped),
         }
+
+    MERGE_INTO_EXISTING_KB_THRESHOLD = 0.55
+
+    def _find_existing_kb_for_event(
+        self,
+        event: dict[str, object],
+        merge_threshold: float | None = None,
+    ) -> tuple[str | None, KnowledgeDocument | None]:
+        """Find an existing published KB that matches this event's question (and module/category).
+        Only considers KBs that originated from learning (LEARNING_EVENT). Returns (kb_article_id, doc)
+        if the top match score >= threshold, else (None, None).
+        """
+        threshold = merge_threshold if merge_threshold is not None else self.MERGE_INTO_EXISTING_KB_THRESHOLD
+        query = (event.get("question_text") or "").strip()
+        if not query:
+            return None, None
+        module = (event.get("module") or "").strip()
+        category = (event.get("category") or "").strip()
+        results = self.knowledge_index.search(
+            query=query,
+            module=module,
+            category=category,
+            top_k=5,
+            source_hint="KB",
+            diversify=False,
+        )
+        for item in results:
+            if item.doc.source_type != "KB":
+                continue
+            if item.doc.source_id not in self.published_kb_docs:
+                continue
+            meta = item.doc.metadata or {}
+            if meta.get("origin") != "LEARNING_EVENT":
+                continue
+            if item.score >= threshold:
+                return item.doc.source_id, self.published_kb_docs[item.doc.source_id]
+        return None, None
 
     def _build_learning_event(
         self,
